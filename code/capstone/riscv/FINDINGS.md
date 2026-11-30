@@ -1,7 +1,7 @@
 # FINDINGS — Final project, Track A (RV32I core) · <team name>
 
 Drafted by Claude (AI) from our measured runs; edited by the team. See CONTRIBUTIONS.md.
-**Update the hidden row and the `x0_writable` row after the final upload and `test_x0_hardwired`.**
+**Update the hidden row after the final Gradescope upload.**
 
 > The number is the start of the argument, not the end of it. This file is
 > where you say what the number means and what it does not cover.
@@ -12,7 +12,7 @@ Drafted by Claude (AI) from our measured runs; edited by the team. See CONTRIBUT
 |------|------:|------:|--:|
 | released (practice) | 8 | 8 | 100 |
 | hidden (reported at grading) | <__> | 20 | <__> (tiers: <__ / __ / __>; detection speed <__>/100) |
-| ours (`mutants_mine.yaml`) | 13 | 14 | 92.9 |
+| ours (`mutants_mine.yaml`) | 14 | 14 | 100 |
 
 **Command run** (from `code/`, `PYTHONPATH="$PWD/lib"`, default seed 0xC0FFEE):
 
@@ -24,18 +24,17 @@ python -m craft_mutate.mutate --tb capstone/riscv --sim icarus \
 ```
 ```text
 ==== found/total = 8/8  =  100.0%  (threshold 90%) ====
-  [SURVIVED] x0_writable          (passed)  -- F14: the register file lets x0 be written
-==== found/total = 13/14  =  92.9%  (threshold 90%) ====
+==== found/total = 14/14  =  100.0%  (threshold 90%) ====
 ```
 
 ## Survivors
 
-The released pool has no survivors. Every survivor below is from our own pool, including the
-ones a later change found, so the table records how each gap was classed.
+Neither pool has a survivor in the final suite. The table records every bug that survived an
+earlier version of the suite, and how each gap was classed.
 
 | Mutant | What it changes | Reachable by my stimulus? | Observable by my checks? | Why it survived |
 |--------|-----------------|---------------------------|--------------------------|-----------------|
-| `x0_writable` (still survives) | removes the `rd != 0` guard, so writes to x0 land in `regs[0]` | **yes**: `rv.dest = x0` has 173 hits | **no**: `check()` compares x1–x31, and reads of x0 go through the `rs1 == 0 ? 0` mux, so the stored value never shows | **observability.** Target: `test_x0_hardwired` reads `regs[0]` by the back door after every rd = 0 write |
+| `x0_writable` (found after change 4) | removes the `rd != 0` guard, so writes to x0 land in `regs[0]` | **yes**: `rv.dest = x0` has 173 hits | **no**: `check()` compares x1–x31, and reads of x0 go through the `rs1 == 0 ? 0` mux, so the stored value never shows | **observability.** `test_x0_hardwired` now reads `regs[0]` by the back door after every rd = 0 write |
 | `beq_offset_bit11_lost` (found after change 1) | drops bit 11 of the branch offset | **yes**: `test_loop_backward`'s `beq −4` sets bit 11 | **no**, until pc was compared: the wrong target 0xFFFFF804 wraps to the same word as 0x04, so every register matched | **observability** |
 | `jal_backward_wrong` (found after change 2) | uses the I-type immediate for a jal with a negative offset | **no**: random programs only jump forward (`shape_c`: `hop > 0`) | yes, once reached (with the pc compare) | **reachability** |
 
@@ -51,7 +50,7 @@ catches them.
 | 1. `CoreEnv.check()` compares pc and all 64 data-memory words, not only registers | 11/14 | 12/14 | `beq_offset_bit11_lost` |
 | 2. `test_jal_backward`: a directed backward jal, with pc checked each step | 12/14 | 13/14 | `jal_backward_wrong` |
 | 3. `test_immediate_corners`, `test_memory_wrap` (coverage holes closed) | 13/14 | 13/14 | none: no bug in our pool sat in those holes (closure.md section 6) |
-| 4. `test_x0_hardwired` | 13/14 | <14/14 expected> | `x0_writable` |
+| 4. `test_x0_hardwired` | 13/14 | 14/14 | `x0_writable` |
 
 Released pool: 8/8 before and after every change.
 

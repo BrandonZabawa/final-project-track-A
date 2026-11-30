@@ -8,7 +8,7 @@ subtitle: "[team name] · [your name], [teammate name] · EEE 4701/5703 Final Pr
 ## Verdict: **NO-GO** [team: confirm, or argue GO with waivers]
 
 The core implements the 12-instruction contract correctly under everything we ran: every test
-passes, the released pool is 8/8, our own pool is [13/14 → 14/14], and coverage is 84/84 bins.
+passes, the released pool is 8/8, our own pool is 14/14, and coverage is 84/84 bins.
 But it **fails the track's security requirement**. SPEC.md says every word outside the contract
 is a no-op; on the shipped core, **1000 of 1045** words that use a contract opcode with an
 unlisted funct3/funct7 change architectural state, and for **58** of them the core and the
@@ -24,7 +24,7 @@ contains such a word. Nothing in the spec gives one.
 | Coverage | 84/84 bins (100%); 5 crosses closed: `kind_x_dest` 20/20 by 325 instr.; `beq_taken_x_dir` 4/4 and `imm_kind_x_band` 20/20 only with directed tests; `mem_op_x_wrap` 4/4 by 825 instr.; `beq_taken_x_regs` 3/3. Random alone: 81% | `coverage.yml`, `closure.md` |
 | Released pool | 8/8 (100%), seed 0xC0FFEE | harness |
 | Hidden pool | [__/20]; tiers [__ / __ / __]; detection speed [__]/100 | Gradescope results page |
-| Our pool | [13/14] (`mutants_mine.yaml`); survivor `x0_writable` (observability) [→ 14/14 with test_x0_hardwired] | `FINDINGS.md` |
+| Our pool | 14/14 (`mutants_mine.yaml`); the last survivor, `x0_writable` (observability), fell to `test_x0_hardwired` | `FINDINGS.md` |
 | Strategy one | reference model on regs + pc + memory after every instruction: 11/14 → 12/14 with no new stimulus (`beq_offset_bit11_lost`) | `strategies.md` |
 | Strategy two | coverage holes → directed tests: 71/84 → 84/84 bins; backward jal took our pool 12/14 → 13/14 (`jal_backward_wrong`) | `strategies.md` |
 | Security verdict | **Yes**, encodings outside the contract change state: 0/122 unused opcodes do, but 1000/1045 table-opcode subcodes do (58 disagree with the ISS). Evidence is one random sample per opcode/funct3 outside 0x33 and a full funct3×funct7 sweep of 0x33 | `test_outside_the_table_subcodes` |
