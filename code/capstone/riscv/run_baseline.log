@@ -1,0 +1,121 @@
+     -.--ns INFO     gpi                                ..mbed/gpi_embed.cpp:108  in set_program_name_in_venv        Using Python virtual environment interpreter at /opt/course/cocotb-env/bin/python
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:101  in gpi_print_registered_impl       VPI registered
+     0.00ns INFO     cocotb                             Running on Icarus Verilog version 12.0 (stable)
+     0.00ns INFO     cocotb                             Running tests with cocotb v1.9.2 from /opt/course/cocotb-env/lib/python3.12/site-packages/cocotb
+     0.00ns INFO     cocotb                             Seeding Python random module with 1795996966
+     0.00ns INFO     cocotb.regression                  Found test test_smoke.test_smoke
+     0.00ns INFO     cocotb.regression                  Found test test_final.test_first_program
+     0.00ns INFO     cocotb.regression                  Found test test_final.test_random_programs
+     0.00ns INFO     cocotb.regression                  Found test test_final.test_loop_backward
+     0.00ns INFO     cocotb.regression                  Found test test_final.test_outside_the_table
+     0.00ns INFO     cocotb.regression                  Found test test_yours.test_jal_backward
+     0.00ns INFO     cocotb.regression                  Found test test_yours.test_x0_hardwired
+     0.00ns INFO     cocotb.regression                  Found test test_yours.test_memory_wrap
+     0.00ns INFO     cocotb.regression                  Found test test_yours.test_reset_pc
+     0.00ns INFO     cocotb.regression                  Found test test_yours.test_outside_the_table_subcodes
+     0.00ns INFO     cocotb.regression                  Found test test_yours.test_store_is_checked
+     0.00ns INFO     cocotb.regression                  running test_smoke (1/11)
+   343.00ns INFO     cocotb.rv32i_top                   RV32I smoke PASS: all supported opcodes match the ISS.
+   343.00ns INFO     cocotb.regression                  test_smoke passed
+   343.00ns INFO     cocotb.regression                  running test_first_program (2/11)
+                                                          F1, F6, F9, F10: add, addi, lw, sw through the new environment.
+   448.00ns INFO     cocotb.rv32i_top                   checked 8 instructions against the ISS
+   448.00ns INFO     cocotb.regression                  test_first_program passed
+   448.00ns INFO     cocotb.regression                  running test_random_programs (3/11)
+                                                          F1-F12: constrained-random programs, every instruction checked against the ISS.
+/opt/course/cocotb-env/lib/python3.12/site-packages/vsc/model/field_scalar_model.py:93: DeprecationWarning: __int__ returned non-int (type ValueInt).  The ability to return an instance of a strict subclass of int is deprecated, and may be removed in a future version of Python.
+  self.val.v = int(val)
+/opt/course/cocotb-env/lib/python3.12/site-packages/vsc/model/value_scalar.py:80: DeprecationWarning: __int__ returned non-int (type ValueInt).  The ability to return an instance of a strict subclass of int is deprecated, and may be removed in a future version of Python.
+  v = int(rhs)
+/opt/course/cocotb-env/lib/python3.12/site-packages/vsc/model/variable_bound_expr_max_propagator.py:19: DeprecationWarning: __int__ returned non-int (type ValueInt).  The ability to return an instance of a strict subclass of int is deprecated, and may be removed in a future version of Python.
+  return int(self.max_e.val())
+/opt/course/cocotb-env/lib/python3.12/site-packages/vsc/model/variable_bound_expr_min_propagator.py:19: DeprecationWarning: __int__ returned non-int (type ValueInt).  The ability to return an instance of a strict subclass of int is deprecated, and may be removed in a future version of Python.
+  return int(self.min_e.val())
+/opt/course/cocotb-env/lib/python3.12/site-packages/vsc/model/value_scalar.py:72: DeprecationWarning: __int__ returned non-int (type ValueInt).  The ability to return an instance of a strict subclass of int is deprecated, and may be removed in a future version of Python.
+  v = int(rhs)
+/opt/course/cocotb-env/lib/python3.12/site-packages/vsc/model/expr_literal_model.py:42: DeprecationWarning: __int__ returned non-int (type ValueInt).  The ability to return an instance of a strict subclass of int is deprecated, and may be removed in a future version of Python.
+  return btor.Const(int(self.val()), ctx_width)
+/opt/course/cocotb-env/lib/python3.12/site-packages/vsc/model/expr_partselect_model.py:40: DeprecationWarning: __int__ returned non-int (type ValueInt).  The ability to return an instance of a strict subclass of int is deprecated, and may be removed in a future version of Python.
+  return btor.Slice(
+ 17563.00ns INFO     cocotb.rv32i_top                   checked 1652 instructions against the ISS
+ 17563.00ns INFO     cocotb.regression                  test_random_programs passed
+ 17563.00ns INFO     cocotb.regression                  running test_loop_backward (4/11)
+                                                          F11: beq backward, taken and then not taken: the two cells random cannot reach.
+ 17638.00ns INFO     cocotb.rv32i_top                   rv : <cocotb_coverage.coverage.CoverItem object at 0x75699fe24770>, coverage=42, size=42 
+ 17638.00ns INFO     cocotb.rv32i_top                      rv.beq_dir : <cocotb_coverage.coverage.CoverPoint object at 0x75699fe25550>, coverage=2, size=2 
+ 17638.00ns INFO     cocotb.rv32i_top                         BIN backward : 2
+ 17638.00ns INFO     cocotb.rv32i_top                         BIN forward : 150
+ 17638.00ns INFO     cocotb.rv32i_top                      rv.beq_taken : <cocotb_coverage.coverage.CoverPoint object at 0x75699fe25520>, coverage=2, size=2 
+ 17638.00ns INFO     cocotb.rv32i_top                         BIN taken : 46
+ 17638.00ns INFO     cocotb.rv32i_top                         BIN not taken : 106
+ 17638.00ns INFO     cocotb.rv32i_top                      rv.beq_taken_x_dir : <cocotb_coverage.coverage.CoverCross object at 0x75699fe24f50>, coverage=4, size=4 
+ 17638.00ns INFO     cocotb.rv32i_top                         BIN ('taken', 'backward') : 1
+ 17638.00ns INFO     cocotb.rv32i_top                         BIN ('taken', 'forward') : 45
+ 17638.00ns INFO     cocotb.rv32i_top                         BIN ('not taken', 'backward') : 1
+ 17638.00ns INFO     cocotb.rv32i_top                         BIN ('not taken', 'forward') : 105
+ 17638.00ns INFO     cocotb.rv32i_top                      rv.dest : <cocotb_coverage.coverage.CoverPoint object at 0x75699fe26bd0>, coverage=2, size=2 
+ 17638.00ns INFO     cocotb.rv32i_top                         BIN x0 : 173
+ 17638.00ns INFO     cocotb.rv32i_top                         BIN other : 1484
+ 17638.00ns INFO     cocotb.rv32i_top                      rv.kind : <cocotb_coverage.coverage.CoverPoint object at 0x75699fe248c0>, coverage=12, size=12 
+ 17638.00ns INFO     cocotb.rv32i_top                         BIN add : 132
+ 17638.00ns INFO     cocotb.rv32i_top                         BIN sub : 135
+ 17638.00ns INFO     cocotb.rv32i_top                         BIN and : 133
+ 17638.00ns INFO     cocotb.rv32i_top                         BIN or : 133
+ 17638.00ns INFO     cocotb.rv32i_top                         BIN xor : 152
+ 17638.00ns INFO     cocotb.rv32i_top                         BIN addi : 146
+ 17638.00ns INFO     cocotb.rv32i_top                         BIN andi : 126
+ 17638.00ns INFO     cocotb.rv32i_top                         BIN ori : 147
+ 17638.00ns INFO     cocotb.rv32i_top                         BIN lw : 126
+ 17638.00ns INFO     cocotb.rv32i_top                         BIN sw : 144
+ 17638.00ns INFO     cocotb.rv32i_top                         BIN beq : 152
+ 17638.00ns INFO     cocotb.rv32i_top                         BIN jal : 131
+ 17638.00ns INFO     cocotb.rv32i_top                      rv.kind_x_dest : <cocotb_coverage.coverage.CoverCross object at 0x75699fe24a40>, coverage=20, size=20 
+ 17638.00ns INFO     cocotb.rv32i_top                         BIN ('add', 'x0') : 12
+ 17638.00ns INFO     cocotb.rv32i_top                         BIN ('add', 'other') : 120
+ 17638.00ns INFO     cocotb.rv32i_top                         BIN ('sub', 'x0') : 12
+ 17638.00ns INFO     cocotb.rv32i_top                         BIN ('sub', 'other') : 123
+ 17638.00ns INFO     cocotb.rv32i_top                         BIN ('and', 'x0') : 15
+ 17638.00ns INFO     cocotb.rv32i_top                         BIN ('and', 'other') : 118
+ 17638.00ns INFO     cocotb.rv32i_top                         BIN ('or', 'x0') : 15
+ 17638.00ns INFO     cocotb.rv32i_top                         BIN ('or', 'other') : 118
+ 17638.00ns INFO     cocotb.rv32i_top                         BIN ('xor', 'x0') : 18
+ 17638.00ns INFO     cocotb.rv32i_top                         BIN ('xor', 'other') : 134
+ 17638.00ns INFO     cocotb.rv32i_top                         BIN ('addi', 'x0') : 16
+ 17638.00ns INFO     cocotb.rv32i_top                         BIN ('addi', 'other') : 130
+ 17638.00ns INFO     cocotb.rv32i_top                         BIN ('andi', 'x0') : 21
+ 17638.00ns INFO     cocotb.rv32i_top                         BIN ('andi', 'other') : 105
+ 17638.00ns INFO     cocotb.rv32i_top                         BIN ('ori', 'x0') : 21
+ 17638.00ns INFO     cocotb.rv32i_top                         BIN ('ori', 'other') : 126
+ 17638.00ns INFO     cocotb.rv32i_top                         BIN ('lw', 'x0') : 17
+ 17638.00ns INFO     cocotb.rv32i_top                         BIN ('lw', 'other') : 109
+ 17638.00ns INFO     cocotb.rv32i_top                         BIN ('jal', 'x0') : 18
+ 17638.00ns INFO     cocotb.rv32i_top                         BIN ('jal', 'other') : 113
+ 17638.00ns INFO     cocotb.regression                  test_loop_backward passed
+ 17638.00ns INFO     cocotb.regression                  running test_outside_the_table (5/11)
+                                                          F13: SPEC.md says a word outside the table is a no-op. Measure it.
+ 22513.00ns INFO     cocotb.rv32i_top                   0 of 122 opcodes outside the table changed state: []
+ 22513.01ns INFO     cocotb.regression                  test_outside_the_table passed
+ 22513.01ns INFO     cocotb.regression                  skipping test_jal_backward (6/11)
+ 22513.01ns INFO     cocotb.regression                  skipping test_x0_hardwired (7/11)
+ 22513.01ns INFO     cocotb.regression                  skipping test_memory_wrap (8/11)
+ 22513.01ns INFO     cocotb.regression                  skipping test_reset_pc (9/11)
+ 22513.01ns INFO     cocotb.regression                  skipping test_outside_the_table_subcodes (10/11)
+ 22513.01ns INFO     cocotb.regression                  skipping test_store_is_checked (11/11)
+ 22513.01ns INFO     cocotb.regression                  ****************************************************************************************************
+                                                        ** TEST                                        STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        ****************************************************************************************************
+                                                        ** test_smoke.test_smoke                        PASS         343.00           0.01      28586.62  **
+                                                        ** test_final.test_first_program                PASS         105.00           0.02       6361.86  **
+                                                        ** test_final.test_random_programs              PASS       17115.00          26.75        639.90  **
+                                                        ** test_final.test_loop_backward                PASS          75.00           0.02       3717.70  **
+                                                        ** test_final.test_outside_the_table            PASS        4875.00           0.74       6578.78  **
+                                                        ** test_yours.test_jal_backward                 SKIP           0.00           0.00          -.--  **
+                                                        ** test_yours.test_x0_hardwired                 SKIP           0.00           0.00          -.--  **
+                                                        ** test_yours.test_memory_wrap                  SKIP           0.00           0.00          -.--  **
+                                                        ** test_yours.test_reset_pc                     SKIP           0.00           0.00          -.--  **
+                                                        ** test_yours.test_outside_the_table_subcodes   SKIP           0.00           0.00          -.--  **
+                                                        ** test_yours.test_store_is_checked             SKIP           0.00           0.00          -.--  **
+                                                        ****************************************************************************************************
+                                                        ** TESTS=11 PASS=5 FAIL=0 SKIP=6                           22513.01          30.39        740.90  **
+                                                        ****************************************************************************************************
+                                                        
