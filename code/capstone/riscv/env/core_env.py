@@ -55,11 +55,24 @@ class CoreEnv:
             self.checked += 1
 
     def check(self, where):
-        """Scoreboard: every register against the ISS, read by the back door."""
+        """Scoreboard: registers, pc, and data memory against the ISS, read by the back door.
+
+        The guide's version compared registers only. pc is compared because a wrong
+        jump target can fetch the SAME word (memory drops address bits [1:0] and
+        wraps mod 64), so every register still matches (jal_backward_wrong,
+        beq_offset_bit11_lost). Memory is compared so a wrong sw is caught when it
+        happens, not only if a later lw reads it back.
+        """
         for i in range(1, 32):
             got = int(self.dut.u_core.regs[i].value)
             want = self.iss.reg(i)
             assert got == want, f"{where}: x{i} = {got:#010x}, the ISS says {want:#010x}"
+        got = int(self.dut.u_core.pc.value)
+        assert got == self.iss.pc, f"{where}: pc = {got:#010x}, the ISS says {self.iss.pc:#010x}"
+        for i in range(WORDS):
+            got = int(self.dut.u_dmem.mem[i].value)
+            want = self.iss.dmem[i]
+            assert got == want, f"{where}: dmem[{i}] = {got:#010x}, the ISS says {want:#010x}"
 
     def state(self):
         """All architectural state, by the back door: (registers, data memory, pc)."""
