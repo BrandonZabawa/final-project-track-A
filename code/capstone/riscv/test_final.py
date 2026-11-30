@@ -16,7 +16,7 @@ from env.stimulus import Instr, random_program, random_state
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SEED = int(os.environ.get("SEED", "0xC0FFEE"), 0)   # the default is the seed you report
-PROGRAMS = 30
+PROGRAMS = int(os.environ.get("STUDY_BUDGET", "30"))  # Q1 study sets the budget; unchanged otherwise
 TABLE_OPCODES = {0x33, 0x13, 0x03, 0x23, 0x63, 0x6F}  # the six opcodes the 12 rows use
 
 
@@ -47,6 +47,9 @@ async def test_random_programs(dut):
     dut._log.info(f"checked {env.checked} instructions against the ISS")
     with open(os.path.join(HERE, "curve.csv"), "w") as fh:
         fh.write("programs,instructions,kind_x_dest,beq_taken_x_dir,imm_kind_x_band,mem_op_x_wrap,beq_taken_x_regs,overall\n" + "\n".join(curve) + "\n")
+    if os.environ.get("STUDY_COV_OUT"):     # Q1 study runs only: save this run's coverage
+        from study_hooks import export_coverage
+        export_coverage()
 
 
 @cocotb.test()
