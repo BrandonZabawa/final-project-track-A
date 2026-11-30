@@ -1,4 +1,4 @@
-# Track A: RV32I core, <team name>
+# Track A: RV32I core, Brandon Zabawa & Leo
 
 Drafted by Claude (AI); edited by the team. See CONTRIBUTIONS.md.
 

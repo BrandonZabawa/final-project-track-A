@@ -1,7 +1,7 @@
 # Verification plan — RV32I core (Track A, `capstone/riscv`)
 
-**Author:** <team name>: <your name>, <teammate> · drafted by Claude (AI), edited by the team
-**Spec version:** `SPEC.md` as shipped (fall 2026, rev nov16 guide) **Date:** <date>
+**Author:** Brandon Zabawa & Leo · drafted by Claude (AI), edited by the team
+**Spec version:** `SPEC.md` as shipped (fall 2026, rev nov16 guide) **Date:** November 30, 2026
 
 > A vplan is an argument that "done" is definable before you write tests. Every
 > row here should be something you could defend in a signoff meeting. Rows you

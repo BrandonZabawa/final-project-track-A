@@ -1,4 +1,4 @@
-# Coverage closure — RV32I core (Track A) · <team name>
+# Coverage closure — RV32I core (Track A) · Brandon Zabawa & Leo
 
 Drafted by Claude (AI) from our measured runs; edited by the team. See CONTRIBUTIONS.md.
 

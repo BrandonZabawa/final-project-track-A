@@ -1,11 +1,11 @@
 ---
 title: "Sign-off report — RV32I core (Track A)"
-subtitle: "[team name] · [your name], [teammate name] · EEE 4701/5703 Final Project · [date]"
+subtitle: "Brandon Zabawa and Leo · EEE 4701/5703 Final Project · Track A · November 30, 2026"
 ---
 
 *Drafted by Claude (AI) from our measured runs; edited by the team (CONTRIBUTIONS.md).*
 
-## Verdict: **NO-GO** [team: confirm, or argue GO with waivers]
+## Verdict: **NO-GO**
 
 The core implements the 12-instruction contract correctly under everything we ran: every test
 passes, the released pool is 8/8, the hidden pool is 17/20, our own pool is 14/14, and coverage is 84/84 bins.

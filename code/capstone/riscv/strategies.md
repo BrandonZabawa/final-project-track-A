@@ -1,4 +1,4 @@
-# Strategies: Track A (RV32I core), <team name>
+# Strategies: Track A (RV32I core), Brandon Zabawa & Leo
 
 > Two strategies our team used on this design. A strategy is a way to find
 > bugs, or a way to show that a kind of bug is not there. Both are part of

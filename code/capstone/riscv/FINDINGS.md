@@ -1,4 +1,4 @@
-# FINDINGS — Final project, Track A (RV32I core) · <team name>
+# FINDINGS — Final project, Track A (RV32I core) · Brandon Zabawa & Leo
 
 Drafted by Claude (AI) from our measured runs; edited by the team. See CONTRIBUTIONS.md.
 
