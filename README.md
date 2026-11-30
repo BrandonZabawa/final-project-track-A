@@ -57,5 +57,6 @@ Claude (AI) did the following; everything else is ours.
 - Drafted every write-up from our measured runs (team edits them): `vplan.md`, `closure.md`,
   `FINDINGS.md`, `strategies.md`, the track `README.md`, `CONTRIBUTIONS.md`, `REPORT.md`/`REPORT.pdf`;
   `plot_curve.py` and `closure_curve.svg`; the `mem_read` lint waiver.
-- Our own work: test_jal_backward (attempt, corrected by Claude), test_reset_pc,
-  test_x0_hardwired, test_store_is_checked; review and editing of every write-up.
+- test_yours.py: our attempts at test_jal_backward, test_x0_hardwired and test_reset_pc,
+  corrected by Claude; test_store_is_checked written by Claude.
+- Our own work: those attempts, every eustis run, and review and editing of every write-up.
