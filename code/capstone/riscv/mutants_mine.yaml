@@ -3,23 +3,81 @@
 #   python -m craft_mutate.mutate --tb capstone/riscv --sim icarus \
 #       --pool capstone/riscv/mutants_mine.yaml --dut-dir capstone/riscv
 #
-# Rules (guide section 6):
-#   * find: must match rv32i_core.sv EXACTLY (spaces included) and appear only ONCE.
-#     Copy the line straight out of the .sv file.
-#   * One small change each. Aim for one bug per feature row F1..F16 in vplan.md.
-#   * Every [SURVIVED] bug becomes a row in FINDINGS.md, tagged reachability or observability.
-#   * Grad study Q5 needs 8+ of these with a `tier:` line (see CONVENTIONS.md).
-#
-# Ideas to look for in rv32i_core.sv (pick your own lines):
-#   F2  sub        -> the ALU_SUB case
-#   F10 sw         -> what drives the data memory write enable / write data
-#   F11 beq        -> the branch condition, or imm_b's bit layout
-#   F14 x0         -> the `rd != 5'd0` guard on the register write
-#   F15 memory map -> the index bits in rv32i_dmem.sv (not mutated: why? check the Makefile's DUT)
+# Each `find` matches rv32i_core.sv exactly once. Every [SURVIVED] bug becomes a row in
+# FINDINGS.md, tagged reachability (the stimulus never makes it happen) or observability
+# (it happens, but no check compares what it broke). The comment above each bug names
+# the test meant to catch it.
+# F15 (memory wrap) has no bug here: the index logic lives in rv32i_dmem.sv, which the
+# harness never mutates (only DUT = rv32i_core.sv). Say so in FINDINGS.md.
 dut: rv32i_core.sv
 mutants:
-  # TODO: replace this template with your bugs (keep the same four keys).
-  # - id: short_snake_case_name
-  #   desc: "F?: what the bug does, in one line"
-  #   find: "exact line from rv32i_core.sv"
-  #   replace: "the same line, changed"
+  # F2 -- caught by: test_random_programs
+  - id: sub_becomes_add
+    desc: "F2: the ALU SUB case adds"
+    find: "ALU_SUB: alu_result = rs1_val - alu_b;"
+    replace: "ALU_SUB: alu_result = rs1_val + alu_b;"
+  # F2 -- decode reads the wrong funct7 bit -- caught by: test_random_programs
+  - id: sub_decode_wrong_bit
+    desc: "F2: sub is decoded from funct7 bit 6 instead of bit 5, so sub runs as add"
+    find: "3'b000:  alu_ctrl = funct7[5] ? ALU_SUB : ALU_ADD;"
+    replace: "3'b000:  alu_ctrl = funct7[6] ? ALU_SUB : ALU_ADD;"
+  # F6 -- negative immediates -- caught by: test_random_programs
+  - id: imm_i_zero_extended
+    desc: "F6/F7/F8/F9: the I-type immediate is zero-extended, so negative immediates are wrong"
+    find: "assign imm_i = {{20{instr[31]}}, instr[31:20]};"
+    replace: "assign imm_i = {{20{1'b0}}, instr[31:20]};"
+  # F7 -- caught by: test_random_programs
+  - id: andi_becomes_or
+    desc: "F7: andi computes OR"
+    find: "3'b111:  alu_ctrl = ALU_AND;   // andi"
+    replace: "3'b111:  alu_ctrl = ALU_OR;    // andi"
+  # F8 -- caught by: test_random_programs
+  - id: ori_becomes_xor
+    desc: "F8: ori computes XOR"
+    find: "3'b110:  alu_ctrl = ALU_OR;    // ori"
+    replace: "3'b110:  alu_ctrl = ALU_XOR;   // ori"
+  # F9 -- lw also writes memory -- caught by: test_store_is_checked (memory compare)
+  - id: load_also_stores
+    desc: "F9: lw also writes rs2 into the word it reads"
+    find: "mem_read  = 1'b1;"
+    replace: "mem_read  = 1'b1; mem_write = 1'b1;"
+  # F10 -- caught by: test_store_is_checked
+  - id: store_writes_rs1
+    desc: "F10: sw stores rs1 instead of rs2"
+    find: "assign dmem_wdata = rs2_val;"
+    replace: "assign dmem_wdata = rs1_val;"
+  # F10 -- caught by: test_store_is_checked
+  - id: store_never_writes
+    desc: "F10: sw never writes memory"
+    find: "assign dmem_we    = mem_write;"
+    replace: "assign dmem_we    = 1'b0;"
+  # F10 -- caught by: test_store_is_checked / test_memory_wrap
+  - id: store_offset_wrong
+    desc: "F10: the S-type immediate takes its low bits from rs2's field instead of rd's"
+    find: "assign imm_s = {{20{instr[31]}}, instr[31:25], instr[11:7]};"
+    replace: "assign imm_s = {{20{instr[31]}}, instr[31:25], instr[24:20]};"
+  # F11 -- caught by: test_random_programs / test_loop_backward
+  - id: beq_offset_bit11_lost
+    desc: "F11: the B-type immediate drops bit 11"
+    find: "assign imm_b = {{19{instr[31]}}, instr[31], instr[7], instr[30:25], instr[11:8], 1'b0};"
+    replace: "assign imm_b = {{19{instr[31]}}, instr[31], 1'b0, instr[30:25], instr[11:8], 1'b0};"
+  # F12 -- printed in the guide, section 6 -- caught by: test_jal_backward (pc compare)
+  - id: jal_backward_wrong
+    desc: "F12: a jal with a negative offset uses the wrong immediate"
+    find: "imm       = imm_j;"
+    replace: "imm       = instr[31] ? imm_i : imm_j;"
+  # F13 -- an unsupported word writes a register -- caught by: test_outside_the_table
+  - id: nop_writes_register
+    desc: "F13: a word outside the table writes rd"
+    find: "default: ;                             // unsupported -> nop"
+    replace: "default: reg_write = 1'b1;"
+  # F14 -- caught by: test_x0_hardwired (reads regs[0] by the back door)
+  - id: x0_writable
+    desc: "F14: the register file lets x0 be written"
+    find: "if (reg_write && (rd != 5'd0)) regs[rd] <= wb_data;"
+    replace: "if (reg_write) regs[rd] <= wb_data;"
+  # F16 -- caught by: test_reset_pc
+  - id: reset_pc_4
+    desc: "F16: reset sets pc to 4 instead of 0"
+    find: "if (!rst_n) pc <= '0;"
+    replace: "if (!rst_n) pc <= 32'd4;"

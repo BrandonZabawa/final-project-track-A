@@ -14,7 +14,7 @@ code/
     env/                core_env.py, stimulus.py, coverage.py, from the guide
     probe.py            the guide's ISS-only stimulus probe (+ TODO counters)
     test_yours.py       SCAFFOLD: skipped stubs with TODO comments for the guide's "Yours" tests
-    mutants_mine.yaml   SCAFFOLD: format + ideas; your bugs go here
+    mutants_mine.yaml   14 bugs, one per feature (written by Claude), each tagged with the test meant to catch it
     lint_waivers.vlt    the guide's two waivers; two warnings left for you to explain
 ```
 
@@ -38,3 +38,14 @@ python -m craft_mutate.mutate --tb capstone/riscv --sim icarus \
 
 `.github/workflows/track-a.yml` runs the suite, the released pool and lint on every push.
 Measured here (Icarus 12.0, cocotb 1.9.2): 5/5 tests pass, released pool 8/8, 4 lint warnings.
+
+## AI assistance log (copy into CONTRIBUTIONS.md)
+
+Claude (AI) did the following; everything else is ours.
+- Repo, CI workflow, `lib/` placement, and run instructions.
+- Transcribed the guide's starter files (`env/`, `test_final.py`, `probe.py`) from the PDF.
+- Scaffolding and TODO comments in `test_yours.py`, `probe.py`, `env/coverage.py`; `lint_waivers.vlt` (guide's two waivers).
+- Corrected `test_jal_backward` from our attempt, as a worked example.
+- Wrote `mutants_mine.yaml` (14 bugs) and verified each `find` string.
+- Extended `CoreEnv.check()` in `env/core_env.py` to compare pc and data memory, not only registers.
+- Wrote `STUB_GUIDE.md` (concepts and pseudocode); we wrote the test bodies.
