@@ -1,5 +1,7 @@
 # final-project-track-A
 
+**New here? Start with [`docs/README.md`](docs/README.md)**: the full project explained, with diagrams.
+
 V&V final project, Track A (RV32I core). Branch `trackA-RISCV-v1` holds the starting code.
 
 ## Layout (matches the course guide; run everything from `code/`)
