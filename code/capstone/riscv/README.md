@@ -39,7 +39,7 @@ make -s -C capstone/riscv SIM=icarus
 | `env/core_env.py` | changed | `check()` compares pc and all 64 data-memory words, not only registers |
 | `env/coverage.py` | changed | added `rv.imm_kind_x_band`, `rv.mem_op_x_wrap`, `rv.beq_taken_x_regs` (one defended ignore bin) |
 | `probe.py` | changed | added corner counters: immediate at a range end, address past word 63, lw reads a stored word |
-| `test_yours.py` | new | test_jal_backward, test_reset_pc, test_x0_hardwired, test_store_is_checked |
+| `test_yours.py` | new | test_jal_backward, test_x0_hardwired, test_reset_pc (ours, corrected by Claude); test_store_is_checked (Claude) |
 | `test_claude.py` | new | test_memory_wrap, test_immediate_corners, test_outside_the_table_subcodes (written by Claude) |
 | `mutants_mine.yaml` | new | 14 bugs, one per feature |
 | `lint_waivers.vlt`, `lint.log` | new | 3 waivers with reasons; `funct7` left open as a finding; the lint output |

@@ -19,7 +19,7 @@ Per the final-project packet, the M1–M4 sections are dropped.
 
 | Member | Principal contributions | Overall share |
 |--------|-------------------------|--------------:|
-| <your name> | Repo and eustis setup; ran every suite, mutation pool and lint on eustis (`run_baseline.log`); `test_jal_backward` (first attempt, corrected by Claude); `test_reset_pc`, `test_x0_hardwired`, `test_store_is_checked`; reviewed and edited every write-up; Gradescope uploads | <__%> |
+| <your name> | Repo and eustis setup; ran every suite, mutation pool and lint on eustis (`run_baseline.log`); `test_jal_backward`, `test_x0_hardwired`, `test_reset_pc` (first attempts, corrected by Claude); reviewed and edited every write-up; Gradescope uploads | <__%> |
 | <teammate name> | <what they actually did: e.g. review of closure.md and the security section of REPORT, Gradescope upload check, final zip check> | <__%> |
 
 **The three things this team did that we would each defend in an interview:**
@@ -47,7 +47,7 @@ Consistent with the course policy: where an assistant (Claude, Anthropic) was us
 | repo, `.github/workflows/track-a.yml`, `README.md` (repo root) | repo setup, CI, placing the course `lib/`, run instructions | <your name> | suite runs on eustis: `run_baseline.log` |
 | `env/core_env.py`, `env/stimulus.py`, `env/coverage.py` (base), `test_final.py`, `probe.py` (base) | transcribed the guide's starter files from the PDF | <your name> | same numbers as the guide (1652 instructions, 8/8, 0 of 122) |
 | `env/core_env.py` `check()` | extended to compare pc and all 64 memory words | <your name> | FINDINGS.md "What I changed" (11/14 → 12/14) |
-| `test_yours.py` | stub scaffolding and TODO comments; corrected our `test_jal_backward` attempt as a worked example | <your name> | test passes; finds `jal_backward_wrong` |
+| `test_yours.py` | stub scaffolding and TODO comments; corrected our attempts at `test_jal_backward`, `test_x0_hardwired`, `test_reset_pc`; wrote `test_store_is_checked` | <your name> | all pass; find `jal_backward_wrong`, `x0_writable`, `reset_pc_4` |
 | `test_claude.py` (all of it) | wrote `test_memory_wrap`, `test_immediate_corners`, `test_outside_the_table_subcodes` (the teammate's share, under our agreed fallback) | <your name>, <teammate name> | tests pass on eustis; coverage 84/84 |
 | `env/coverage.py` (new crosses), `probe.py` (counters) | wrote the imm-band, memory-wrap and beq-register coverpoints/crosses, one defended ignore bin, and the corner counters | <your name> | closure.md; `coverage.yml` |
 | `mutants_mine.yaml` | wrote the 14 bugs and checked every `find` string | <your name> | FINDINGS.md score table |

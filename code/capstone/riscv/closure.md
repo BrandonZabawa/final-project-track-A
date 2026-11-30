@@ -115,6 +115,7 @@ Cross-reference `FINDINGS.md`. Measured on `mutants_mine.yaml` (14 bugs).
 |---|---|
 | Before closing holes (guide suite, scoreboard widened to pc and memory) | 12 / 14 |
 | After closing holes (+ `test_jal_backward`, `test_immediate_corners`, `test_memory_wrap`) | 13 / 14 |
+| After the x0 check (+ `test_x0_hardwired`) | 14 / 14 |
 
 **Did closing holes raise the score?**
 
@@ -126,4 +127,4 @@ Cross-reference `FINDINGS.md`. Measured on `mutants_mine.yaml` (14 bugs).
   score could not show it.
 - **The remaining survivor, `x0_writable`, is a bug the coverage model cannot see.** The bin
   `rv.dest = x0` filled with 173 hits, so stimulus reached it, but no check compared x0: an
-  **observability** gap, closed by `test_x0_hardwired`, not by coverage.
+  **observability** gap, closed by `test_x0_hardwired` (14/14), not by coverage.
