@@ -12,7 +12,7 @@ VERILOG_SOURCES = $(DUT) \
                   $(CURDIR)/rv32i_imem.sv \
                   $(CURDIR)/rv32i_dmem.sv
 TOPLEVEL = rv32i_top
-MODULE   = test_smoke,test_final,test_yours
+MODULE   = test_smoke,test_final,test_yours,test_claude
 
 export PYTHONPATH := $(CURDIR)/../../lib:$(PYTHONPATH)
 

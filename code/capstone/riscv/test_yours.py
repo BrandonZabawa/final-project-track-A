@@ -24,7 +24,7 @@ import cocotb
 from models.rv32i_model import ADD, ADDI, BEQ, JAL, LW, SW  # noqa: F401  (use what you need)
 
 from env.core_env import HALT, WORDS, CoreEnv  # noqa: F401
-from env.coverage import kind_of, sample  # noqa: F401
+from env.coverage import kind_of, sample, coverage_db  # noqa: F401
 
 SEED = int(os.environ.get("SEED", "0xC0FFEE"), 0)
 
@@ -32,24 +32,23 @@ SEED = int(os.environ.get("SEED", "0xC0FFEE"), 0)
 # ---------------------------------------------------------------------------
 # 1. F12 -- jal with a NEGATIVE offset (guide section 6)
 # ---------------------------------------------------------------------------
-@cocotb.test(skip=True)
+@cocotb.test()
 async def test_jal_backward(dut):
     """F12: jal jumps backward and links pc + 4. Finds jal_backward_wrong."""
-    # WHY: no program in the suite jumps backward with jal, so the bug
-    #      jal_backward_wrong in the guide's mutants_mine.yaml survives (a REACHABILITY gap).
-    #
-    # TODO 1  Make env, attach coverage (env.watch = sample), like test_loop_backward.
-    # TODO 2  Write a short program in which a JAL has a negative offset.
-    #         Pitfall: a backward jump can loop forever. Plan the layout so that
-    #         after jumping back, execution reaches HALT. Idea: start with a
-    #         forward jump over a block, put the backward JAL after it, and make
-    #         the block it lands in lead to HALT. Draw the addresses (0x00, 0x04, ...)
-    #         as comments, the way test_loop_backward does.
-    # TODO 3  Check that rd != x0, so the link value (pc + 4) is actually compared.
-    # TODO 4  await env.run(<number of instructions you expect>, "jal_back")
-    # TODO 5  assert env.halted, with a message.
-    # CHECK   Add the jal_backward_wrong entry to mutants_mine.yaml and confirm the
-    #         harness now reports it [found].
+    # Brandon's attempt, corrected with AI help (worked example; see STUB_GUIDE.md).
+    env = CoreEnv(dut)
+    env.watch = sample
+    await env.load([JAL(0, 12),        # 0x00  jump forward to 0x0C (skip the landing spot)
+                    ADDI(6, 0, 1),     # 0x04  landing spot: x6 = 1 proves we came back here
+                    HALT,              # 0x08  the end
+                    JAL(5, -8)])       # 0x0C  x5 = 0x10 (pc + 4), jump BACK to 0x04
+    for step in range(3):              # runs 0x00, 0x0C, 0x04 -- then HALT is next
+        await env.run(1, "jal_back")   # check() compares registers...
+        core_pc = int(dut.u_core.pc.value)
+        assert core_pc == env.iss.pc, \
+            f"step {step}: core pc = {core_pc:#x}, the ISS says {env.iss.pc:#x}"  # ...so we add pc
+    assert env.halted, "the backward jal did not end at the halt"
+    assert int(dut.u_core.regs[5].value) == 0x10, "jal did not link pc + 4 into x5"
 
 
 # ---------------------------------------------------------------------------

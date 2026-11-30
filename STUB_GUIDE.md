@@ -1,7 +1,9 @@
 # Stub guide: concepts, pictures, and pseudocode for `test_yours.py`
 
 Written with AI help (Claude) as a study aid. The test code in `test_yours.py` is yours to write.
-Open this beside `test_yours.py`. Do the stubs in this order: 2, 3, 6, 4, 5.
+Open this beside `test_yours.py`. Do the stubs in this order: 2, 3, 6.
+Stubs 4 and 5 (the partner's half) are implemented in `test_claude.py`; their sections below
+still explain the concepts, and you can compare the code with the pseudocode.
 
 ---
 

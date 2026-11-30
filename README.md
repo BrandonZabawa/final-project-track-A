@@ -13,7 +13,8 @@ code/
     test_final.py       the tests printed in the guide (sections 3, 4, 5, 8)
     env/                core_env.py, stimulus.py, coverage.py, from the guide
     probe.py            the guide's ISS-only stimulus probe (+ TODO counters)
-    test_yours.py       SCAFFOLD: skipped stubs with TODO comments for the guide's "Yours" tests
+    test_yours.py       Brandon's tests (stubs 4 and 5 stay skipped: test_claude.py covers them)
+    test_claude.py      partner's half, written by Claude (memory wrap, imm corners, security sweep)
     mutants_mine.yaml   14 bugs, one per feature (written by Claude), each tagged with the test meant to catch it
     lint_waivers.vlt    the guide's two waivers; two warnings left for you to explain
 ```
@@ -48,4 +49,10 @@ Claude (AI) did the following; everything else is ours.
 - Corrected `test_jal_backward` from our attempt, as a worked example.
 - Wrote `mutants_mine.yaml` (14 bugs) and verified each `find` string.
 - Extended `CoreEnv.check()` in `env/core_env.py` to compare pc and data memory, not only registers.
-- Wrote `STUB_GUIDE.md` (concepts and pseudocode); we wrote the test bodies.
+- Wrote `STUB_GUIDE.md` (concepts and pseudocode).
+- Partner's portion, written by Claude under the team split: `test_claude.py` (test_memory_wrap,
+  test_immediate_corners, test_outside_the_table_subcodes), the new coverpoints/crosses in
+  `env/coverage.py` (imm bands, memory wrap, beq register cross, one defended ignore bin), and the
+  corner counters in `probe.py`.
+- Our own work: test_jal_backward (attempt, corrected by Claude), test_reset_pc,
+  test_x0_hardwired, test_store_is_checked, and all write-ups.
