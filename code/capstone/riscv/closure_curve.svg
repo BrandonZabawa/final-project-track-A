@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="560" viewBox="0 0 900 560" font-family="Helvetica, Arial, sans-serif">
+<rect width="900" height="560" fill="#ffffff"/>
+<text x="16" y="26" font-size="16" fill="#1f1f1f" font-weight="600">Coverage convergence, constrained-random test only (seed 0xC0FFEE, 30 programs)</text>
+<text x="46" y="48" font-size="12" fill="#1f1f1f">rv.kind_x_dest (20 bins)</text>
+<line x1="46" y1="208.0" x2="296" y2="208.0" stroke="#e4e4e4" stroke-width="1"/>
+<text x="40" y="212.0" font-size="10" fill="#6b6b6b" text-anchor="end">0%</text>
+<line x1="46" y1="133.0" x2="296" y2="133.0" stroke="#e4e4e4" stroke-width="1"/>
+<text x="40" y="137.0" font-size="10" fill="#6b6b6b" text-anchor="end">50%</text>
+<line x1="46" y1="58.0" x2="296" y2="58.0" stroke="#e4e4e4" stroke-width="1"/>
+<text x="40" y="62.0" font-size="10" fill="#6b6b6b" text-anchor="end">100%</text>
+<text x="46.0" y="222" font-size="10" fill="#6b6b6b" text-anchor="middle">0</text>
+<text x="167.06537530266343" y="222" font-size="10" fill="#6b6b6b" text-anchor="middle">800</text>
+<text x="288.13075060532685" y="222" font-size="10" fill="#6b6b6b" text-anchor="middle">1600</text>
+<polyline points="53.9,125.5 62.0,110.5 69.8,73.0 78.4,65.5 87.2,65.5 95.2,58.0 103.5,58.0 111.4,58.0 119.5,58.0 128.8,58.0 137.1,58.0 145.9,58.0 153.7,58.0 162.8,58.0 170.8,58.0 179.2,58.0 187.6,58.0 195.8,58.0 204.1,58.0 212.6,58.0 220.2,58.0 227.7,58.0 235.8,58.0 244.1,58.0 253.3,58.0 262.0,58.0 270.6,58.0 279.5,58.0 288.4,58.0 296.0,58.0" fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="296" cy="58.0" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="290" y="74.0" font-size="11" fill="#1f1f1f" text-anchor="end">100%</text>
+<text x="346" y="48" font-size="12" fill="#1f1f1f">rv.beq_taken_x_dir (4 bins)</text>
+<line x1="346" y1="208.0" x2="596" y2="208.0" stroke="#e4e4e4" stroke-width="1"/>
+<text x="340" y="212.0" font-size="10" fill="#6b6b6b" text-anchor="end">0%</text>
+<line x1="346" y1="133.0" x2="596" y2="133.0" stroke="#e4e4e4" stroke-width="1"/>
+<text x="340" y="137.0" font-size="10" fill="#6b6b6b" text-anchor="end">50%</text>
+<line x1="346" y1="58.0" x2="596" y2="58.0" stroke="#e4e4e4" stroke-width="1"/>
+<text x="340" y="62.0" font-size="10" fill="#6b6b6b" text-anchor="end">100%</text>
+<text x="346.0" y="222" font-size="10" fill="#6b6b6b" text-anchor="middle">0</text>
+<text x="467.0653753026634" y="222" font-size="10" fill="#6b6b6b" text-anchor="middle">800</text>
+<text x="588.1307506053269" y="222" font-size="10" fill="#6b6b6b" text-anchor="middle">1600</text>
+<polyline points="353.9,133.0 362.0,133.0 369.8,133.0 378.4,133.0 387.2,133.0 395.2,133.0 403.5,133.0 411.4,133.0 419.5,133.0 428.8,133.0 437.1,133.0 445.9,133.0 453.7,133.0 462.8,133.0 470.8,133.0 479.2,133.0 487.6,133.0 495.8,133.0 504.1,133.0 512.6,133.0 520.2,133.0 527.7,133.0 535.8,133.0 544.1,133.0 553.3,133.0 562.0,133.0 570.6,133.0 579.5,133.0 588.4,133.0 596.0,133.0" fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="596" cy="133.0" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="590" y="125.0" font-size="11" fill="#1f1f1f" text-anchor="end">50%</text>
+<text x="346" y="238" font-size="11" fill="#6b6b6b">100% after test_loop_backward</text>
+<text x="646" y="48" font-size="12" fill="#1f1f1f">rv.imm_kind_x_band (20 bins)</text>
+<line x1="646" y1="208.0" x2="896" y2="208.0" stroke="#e4e4e4" stroke-width="1"/>
+<text x="640" y="212.0" font-size="10" fill="#6b6b6b" text-anchor="end">0%</text>
+<line x1="646" y1="133.0" x2="896" y2="133.0" stroke="#e4e4e4" stroke-width="1"/>
+<text x="640" y="137.0" font-size="10" fill="#6b6b6b" text-anchor="end">50%</text>
+<line x1="646" y1="58.0" x2="896" y2="58.0" stroke="#e4e4e4" stroke-width="1"/>
+<text x="640" y="62.0" font-size="10" fill="#6b6b6b" text-anchor="end">100%</text>
+<text x="646.0" y="222" font-size="10" fill="#6b6b6b" text-anchor="middle">0</text>
+<text x="767.0653753026635" y="222" font-size="10" fill="#6b6b6b" text-anchor="middle">800</text>
+<text x="888.1307506053269" y="222" font-size="10" fill="#6b6b6b" text-anchor="middle">1600</text>
+<polyline points="653.9,148.0 662.0,148.0 669.8,148.0 678.4,148.0 687.2,148.0 695.2,148.0 703.5,148.0 711.4,148.0 719.5,148.0 728.8,148.0 737.1,148.0 745.9,148.0 753.7,148.0 762.8,148.0 770.8,148.0 779.2,148.0 787.6,148.0 795.8,148.0 804.1,140.5 812.6,140.5 820.2,140.5 827.7,140.5 835.8,140.5 844.1,140.5 853.3,140.5 862.0,140.5 870.6,140.5 879.5,140.5 888.4,140.5 896.0,140.5" fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="896" cy="140.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="890" y="132.5" font-size="11" fill="#1f1f1f" text-anchor="end">45%</text>
+<text x="646" y="238" font-size="11" fill="#6b6b6b">100% after test_immediate_corners</text>
+<text x="46" y="290" font-size="12" fill="#1f1f1f">rv.mem_op_x_wrap (4 bins)</text>
+<line x1="46" y1="450.0" x2="296" y2="450.0" stroke="#e4e4e4" stroke-width="1"/>
+<text x="40" y="454.0" font-size="10" fill="#6b6b6b" text-anchor="end">0%</text>
+<line x1="46" y1="375.0" x2="296" y2="375.0" stroke="#e4e4e4" stroke-width="1"/>
+<text x="40" y="379.0" font-size="10" fill="#6b6b6b" text-anchor="end">50%</text>
+<line x1="46" y1="300.0" x2="296" y2="300.0" stroke="#e4e4e4" stroke-width="1"/>
+<text x="40" y="304.0" font-size="10" fill="#6b6b6b" text-anchor="end">100%</text>
+<text x="46.0" y="464" font-size="10" fill="#6b6b6b" text-anchor="middle">0</text>
+<text x="167.06537530266343" y="464" font-size="10" fill="#6b6b6b" text-anchor="middle">800</text>
+<text x="288.13075060532685" y="464" font-size="10" fill="#6b6b6b" text-anchor="middle">1600</text>
+<polyline points="53.9,375.0 62.0,375.0 69.8,337.5 78.4,337.5 87.2,337.5 95.2,337.5 103.5,337.5 111.4,337.5 119.5,337.5 128.8,337.5 137.1,337.5 145.9,337.5 153.7,337.5 162.8,337.5 170.8,300.0 179.2,300.0 187.6,300.0 195.8,300.0 204.1,300.0 212.6,300.0 220.2,300.0 227.7,300.0 235.8,300.0 244.1,300.0 253.3,300.0 262.0,300.0 270.6,300.0 279.5,300.0 288.4,300.0 296.0,300.0" fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="296" cy="300.0" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="290" y="316.0" font-size="11" fill="#1f1f1f" text-anchor="end">100%</text>
+<text x="346" y="290" font-size="12" fill="#1f1f1f">rv.beq_taken_x_regs (3 bins, 1 ignored)</text>
+<line x1="346" y1="450.0" x2="596" y2="450.0" stroke="#e4e4e4" stroke-width="1"/>
+<text x="340" y="454.0" font-size="10" fill="#6b6b6b" text-anchor="end">0%</text>
+<line x1="346" y1="375.0" x2="596" y2="375.0" stroke="#e4e4e4" stroke-width="1"/>
+<text x="340" y="379.0" font-size="10" fill="#6b6b6b" text-anchor="end">50%</text>
+<line x1="346" y1="300.0" x2="596" y2="300.0" stroke="#e4e4e4" stroke-width="1"/>
+<text x="340" y="304.0" font-size="10" fill="#6b6b6b" text-anchor="end">100%</text>
+<text x="346.0" y="464" font-size="10" fill="#6b6b6b" text-anchor="middle">0</text>
+<text x="467.0653753026634" y="464" font-size="10" fill="#6b6b6b" text-anchor="middle">800</text>
+<text x="588.1307506053269" y="464" font-size="10" fill="#6b6b6b" text-anchor="middle">1600</text>
+<polyline points="353.9,349.9 362.0,349.9 369.8,300.0 378.4,300.0 387.2,300.0 395.2,300.0 403.5,300.0 411.4,300.0 419.5,300.0 428.8,300.0 437.1,300.0 445.9,300.0 453.7,300.0 462.8,300.0 470.8,300.0 479.2,300.0 487.6,300.0 495.8,300.0 504.1,300.0 512.6,300.0 520.2,300.0 527.7,300.0 535.8,300.0 544.1,300.0 553.3,300.0 562.0,300.0 570.6,300.0 579.5,300.0 588.4,300.0 596.0,300.0" fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="596" cy="300.0" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="590" y="316.0" font-size="11" fill="#1f1f1f" text-anchor="end">100%</text>
+<text x="646" y="290" font-size="12" fill="#1f1f1f">overall (84 bins)</text>
+<line x1="646" y1="450.0" x2="896" y2="450.0" stroke="#e4e4e4" stroke-width="1"/>
+<text x="640" y="454.0" font-size="10" fill="#6b6b6b" text-anchor="end">0%</text>
+<line x1="646" y1="375.0" x2="896" y2="375.0" stroke="#e4e4e4" stroke-width="1"/>
+<text x="640" y="379.0" font-size="10" fill="#6b6b6b" text-anchor="end">50%</text>
+<line x1="646" y1="300.0" x2="896" y2="300.0" stroke="#e4e4e4" stroke-width="1"/>
+<text x="640" y="304.0" font-size="10" fill="#6b6b6b" text-anchor="end">100%</text>
+<text x="646.0" y="464" font-size="10" fill="#6b6b6b" text-anchor="middle">0</text>
+<text x="767.0653753026635" y="464" font-size="10" fill="#6b6b6b" text-anchor="middle">800</text>
+<text x="888.1307506053269" y="464" font-size="10" fill="#6b6b6b" text-anchor="middle">1600</text>
+<polyline points="653.9,355.4 662.0,351.8 669.8,337.5 678.4,335.7 687.2,335.7 695.2,333.9 703.5,333.9 711.4,333.9 719.5,333.9 728.8,333.9 737.1,333.9 745.9,333.9 753.7,333.9 762.8,333.9 770.8,332.1 779.2,332.1 787.6,332.1 795.8,332.1 804.1,328.5 812.6,328.5 820.2,328.5 827.7,328.5 835.8,328.5 844.1,328.5 853.3,328.5 862.0,328.5 870.6,328.5 879.5,328.5 888.4,328.5 896.0,328.5" fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="896" cy="328.5" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="890" y="320.5" font-size="11" fill="#1f1f1f" text-anchor="end">81%</text>
+<text x="646" y="480" font-size="11" fill="#6b6b6b">100% after the directed tests</text>
+<text x="450.0" y="552" font-size="11" fill="#6b6b6b" text-anchor="middle">instructions checked against the ISS</text>
+</svg>

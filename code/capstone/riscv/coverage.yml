@@ -1,0 +1,201 @@
+rv:
+  cover_percentage: 100.0
+  coverage: 84
+  size: 84
+  type: <class 'cocotb_coverage.coverage.CoverItem'>
+rv.beq_dir:
+  at_least: 1
+  bins:_hits:
+    backward: 2
+    forward: 150
+  cover_percentage: 100.0
+  coverage: 2
+  size: 2
+  type: <class 'cocotb_coverage.coverage.CoverPoint'>
+  weight: 1
+rv.beq_same_reg:
+  at_least: 1
+  bins:_hits:
+    rs1 == rs2: 17
+    two registers: 135
+  cover_percentage: 100.0
+  coverage: 2
+  size: 2
+  type: <class 'cocotb_coverage.coverage.CoverPoint'>
+  weight: 1
+rv.beq_taken:
+  at_least: 1
+  bins:_hits:
+    not taken: 106
+    taken: 46
+  cover_percentage: 100.0
+  coverage: 2
+  size: 2
+  type: <class 'cocotb_coverage.coverage.CoverPoint'>
+  weight: 1
+rv.beq_taken_x_dir:
+  at_least: 1
+  bins:_hits:
+    ('not taken', 'backward'): 1
+    ('not taken', 'forward'): 105
+    ('taken', 'backward'): 1
+    ('taken', 'forward'): 45
+  cover_percentage: 100.0
+  coverage: 4
+  size: 4
+  type: <class 'cocotb_coverage.coverage.CoverCross'>
+  weight: 1
+rv.beq_taken_x_regs:
+  at_least: 1
+  bins:_hits:
+    ('not taken', 'two registers'): 106
+    ('taken', 'rs1 == rs2'): 17
+    ('taken', 'two registers'): 29
+  cover_percentage: 100.0
+  coverage: 3
+  size: 3
+  type: <class 'cocotb_coverage.coverage.CoverCross'>
+  weight: 1
+rv.dest:
+  at_least: 1
+  bins:_hits:
+    other: 1504
+    x0: 178
+  cover_percentage: 100.0
+  coverage: 2
+  size: 2
+  type: <class 'cocotb_coverage.coverage.CoverPoint'>
+  weight: 1
+rv.imm_band:
+  at_least: 1
+  bins:_hits:
+    max: 4
+    min: 4
+    neg: 290
+    pos: 259
+    zero: 6
+  cover_percentage: 100.0
+  coverage: 5
+  size: 5
+  type: <class 'cocotb_coverage.coverage.CoverPoint'>
+  weight: 1
+rv.imm_kind:
+  at_least: 1
+  bins:_hits:
+    addi: 153
+    andi: 129
+    lw: 131
+    ori: 150
+  cover_percentage: 100.0
+  coverage: 4
+  size: 4
+  type: <class 'cocotb_coverage.coverage.CoverPoint'>
+  weight: 1
+rv.imm_kind_x_band:
+  at_least: 1
+  bins:_hits:
+    ('addi', 'max'): 1
+    ('addi', 'min'): 1
+    ('addi', 'neg'): 78
+    ('addi', 'pos'): 72
+    ('addi', 'zero'): 1
+    ('andi', 'max'): 1
+    ('andi', 'min'): 1
+    ('andi', 'neg'): 64
+    ('andi', 'pos'): 61
+    ('andi', 'zero'): 2
+    ('lw', 'max'): 1
+    ('lw', 'min'): 1
+    ('lw', 'neg'): 74
+    ('lw', 'pos'): 53
+    ('lw', 'zero'): 2
+    ('ori', 'max'): 1
+    ('ori', 'min'): 1
+    ('ori', 'neg'): 74
+    ('ori', 'pos'): 73
+    ('ori', 'zero'): 1
+  cover_percentage: 100.0
+  coverage: 20
+  size: 20
+  type: <class 'cocotb_coverage.coverage.CoverCross'>
+  weight: 1
+rv.kind:
+  at_least: 1
+  bins:_hits:
+    add: 132
+    addi: 153
+    and: 133
+    andi: 129
+    beq: 152
+    jal: 133
+    lw: 131
+    or: 133
+    ori: 150
+    sub: 135
+    sw: 149
+    xor: 152
+  cover_percentage: 100.0
+  coverage: 12
+  size: 12
+  type: <class 'cocotb_coverage.coverage.CoverPoint'>
+  weight: 1
+rv.kind_x_dest:
+  at_least: 1
+  bins:_hits:
+    ('add', 'other'): 120
+    ('add', 'x0'): 12
+    ('addi', 'other'): 137
+    ('addi', 'x0'): 16
+    ('and', 'other'): 118
+    ('and', 'x0'): 15
+    ('andi', 'other'): 108
+    ('andi', 'x0'): 21
+    ('jal', 'other'): 114
+    ('jal', 'x0'): 19
+    ('lw', 'other'): 114
+    ('lw', 'x0'): 17
+    ('or', 'other'): 118
+    ('or', 'x0'): 15
+    ('ori', 'other'): 129
+    ('ori', 'x0'): 21
+    ('sub', 'other'): 123
+    ('sub', 'x0'): 12
+    ('xor', 'other'): 134
+    ('xor', 'x0'): 18
+  cover_percentage: 100.0
+  coverage: 20
+  size: 20
+  type: <class 'cocotb_coverage.coverage.CoverCross'>
+  weight: 1
+rv.mem_op:
+  at_least: 1
+  bins:_hits:
+    lw: 131
+    sw: 149
+  cover_percentage: 100.0
+  coverage: 2
+  size: 2
+  type: <class 'cocotb_coverage.coverage.CoverPoint'>
+  weight: 1
+rv.mem_op_x_wrap:
+  at_least: 1
+  bins:_hits:
+    ('lw', 'in range'): 12
+    ('lw', 'wrapped'): 119
+    ('sw', 'in range'): 6
+    ('sw', 'wrapped'): 143
+  cover_percentage: 100.0
+  coverage: 4
+  size: 4
+  type: <class 'cocotb_coverage.coverage.CoverCross'>
+  weight: 1
+rv.mem_wrap:
+  at_least: 1
+  bins:_hits:
+    in range: 18
+    wrapped: 262
+  cover_percentage: 100.0
+  coverage: 2
+  size: 2
+  type: <class 'cocotb_coverage.coverage.CoverPoint'>
+  weight: 1
