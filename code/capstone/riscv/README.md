@@ -34,7 +34,7 @@ make -s -C capstone/riscv SIM=icarus
 |---|---|---|
 | `test_smoke.py`, `program.hex`, `*.sv`, `SPEC.md`, `mutants_released.yaml` | kept | shipped, unchanged |
 | `Makefile` | changed | `MODULE = test_smoke,test_final,test_yours,test_claude` |
-| `test_final.py` | kept | the guide's tests (sections 3, 4, 5, 8), unchanged |
+| `test_final.py` | changed | the guide's tests; `curve.csv` also records the three new crosses and the overall figure |
 | `env/__init__.py`, `env/stimulus.py` | kept | the guide's versions |
 | `env/core_env.py` | changed | `check()` compares pc and all 64 data-memory words, not only registers |
 | `env/coverage.py` | changed | added `rv.imm_kind_x_band`, `rv.mem_op_x_wrap`, `rv.beq_taken_x_regs` (one defended ignore bin) |
@@ -42,5 +42,7 @@ make -s -C capstone/riscv SIM=icarus
 | `test_yours.py` | new | test_jal_backward, test_reset_pc, test_x0_hardwired, test_store_is_checked |
 | `test_claude.py` | new | test_memory_wrap, test_immediate_corners, test_outside_the_table_subcodes (written by Claude) |
 | `mutants_mine.yaml` | new | 14 bugs, one per feature |
-| `lint_waivers.vlt`, `lint.log` | new | lint waivers with reasons; the lint output |
+| `lint_waivers.vlt`, `lint.log` | new | 3 waivers with reasons; `funct7` left open as a finding; the lint output |
+| `plot_curve.py`, `closure_curve.svg`, `curve.csv`, `coverage.yml` | new | convergence chart and coverage evidence (`python plot_curve.py` after `make`) |
+| `run_baseline.log` | new | our first full run on eustis |
 | `vplan.md`, `closure.md`, `FINDINGS.md`, `strategies.md`, `CONTRIBUTIONS.md`, `REPORT.pdf` | new | deliverables |

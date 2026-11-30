@@ -1,9 +1,13 @@
 `verilator_config
 // lint_waivers.vlt -- one line per waiver: the rule, where it applies, and above it, the reason.
-// From the guide, section 7.
 // SPEC.md, Memory map: index = (addr >> 2) mod WORDS. The other address bits are unused by design.
 lint_off -rule UNUSEDSIGNAL -file "*rv32i_imem.sv" -match "*'addr'*"
 lint_off -rule UNUSEDSIGNAL -file "*rv32i_dmem.sv" -match "*'addr'*"
-// TODO: two warnings remain (funct7 bits, mem_read in rv32i_core.sv).
-//       Find out what each signal was meant to do before you waive it.
-//       One of them bears on the security question (guide section 8).
+// rv32i_core.sv mem_read: decoded for lw but never used, because the data memory reads
+// asynchronously every cycle (rv32i_dmem.sv: assign rdata = mem[widx]) and lw selects it with
+// wb_sel. Reading memory on a non-load has no architectural effect. Harmless by design.
+lint_off -rule UNUSEDSIGNAL -file "*rv32i_core.sv" -match "*'mem_read'*"
+// NOT waived: funct7 bits [6,4:0] unused (rv32i_core.sv:54). The decoder reads only funct7[5],
+// so R-type words with any other funct7 run as add/sub/and/or/xor instead of a no-op, and
+// funct7 = 0b0100001.. runs as sub where the ISS runs add. That is the security finding
+// (test_outside_the_table_subcodes), so this warning stays open and is reported, not waived.

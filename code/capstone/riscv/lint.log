@@ -4,8 +4,4 @@
       |                 ^~~~~~
                        ... For warning description see https://verilator.org/warn/UNUSEDSIGNAL?v=5.020
                        ... Use "/* verilator lint_off UNUSEDSIGNAL */" and lint_on around source to disable this message.
-%Warning-UNUSEDSIGNAL: rv32i_core.sv:75:28: Signal is not used: 'mem_read'
-                                          : ... note: In instance 'rv32i_top.u_core'
-   75 |     logic       reg_write, mem_read, mem_write, branch, jump, alu_src;
-      |                            ^~~~~~~~
-%Error: Exiting due to 2 warning(s)
+%Error: Exiting due to 1 warning(s)

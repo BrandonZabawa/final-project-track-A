@@ -36,7 +36,7 @@ registers + pc + memory:   ==== found/total = 12/14  =  85.7%  (threshold 90%) =
 released pool, both ways:  ==== found/total = 8/8  =  100.0%  (threshold 90%) ====
 ```
 Cost: the clean suite went from about 9 s to 14 s on our development machine
-(eustis: <fill in before/after>), well under the 90 s target.
+(eustis: 30 s with the registers-only check, 38 s with the widened check and the new tests), well under the 90 s target.
 
 **What it cannot show.** It only sees bugs that the stimulus makes happen (it caught
 `jal_backward_wrong` only after a directed test jumped backward with jal). It is blind

@@ -42,10 +42,11 @@ async def test_random_programs(dut):
         while not env.halted:               # run to the halt in the last word
             await env.run(1, f"seed {SEED:#x} program {p}")
         curve.append(f"{p + 1},{env.checked},{pct('rv.kind_x_dest'):.1f},"
-                     f"{pct('rv.beq_taken_x_dir'):.1f}")
+                     f"{pct('rv.beq_taken_x_dir'):.1f},{pct('rv.imm_kind_x_band'):.1f},"
+                     f"{pct('rv.mem_op_x_wrap'):.1f},{pct('rv.beq_taken_x_regs'):.1f},{pct('rv'):.1f}")
     dut._log.info(f"checked {env.checked} instructions against the ISS")
     with open(os.path.join(HERE, "curve.csv"), "w") as fh:
-        fh.write("programs,instructions,kind_x_dest,beq_taken_x_dir\n" + "\n".join(curve) + "\n")
+        fh.write("programs,instructions,kind_x_dest,beq_taken_x_dir,imm_kind_x_band,mem_op_x_wrap,beq_taken_x_regs,overall\n" + "\n".join(curve) + "\n")
 
 
 @cocotb.test()

@@ -54,7 +54,8 @@ Claude (AI) did the following; everything else is ours.
   test_immediate_corners, test_outside_the_table_subcodes), the new coverpoints/crosses in
   `env/coverage.py` (imm bands, memory wrap, beq register cross, one defended ignore bin), and the
   corner counters in `probe.py`.
-- Drafted the write-ups (team edits them): `strategies.md` and the track `README.md` so far;
-  vplan, closure, FINDINGS, CONTRIBUTIONS and REPORT to follow.
+- Drafted every write-up from our measured runs (team edits them): `vplan.md`, `closure.md`,
+  `FINDINGS.md`, `strategies.md`, the track `README.md`, `CONTRIBUTIONS.md`, `REPORT.md`/`REPORT.pdf`;
+  `plot_curve.py` and `closure_curve.svg`; the `mem_read` lint waiver.
 - Our own work: test_jal_backward (attempt, corrected by Claude), test_reset_pc,
   test_x0_hardwired, test_store_is_checked; review and editing of every write-up.
